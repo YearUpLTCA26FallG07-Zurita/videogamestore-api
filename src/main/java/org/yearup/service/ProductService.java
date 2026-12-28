@@ -27,7 +27,9 @@ public class ProductService
                        .filter(p -> minPrice == null || p.getPrice().compareTo(minPrice) >= 0)
                        .filter(p -> maxPrice == null || p.getPrice().compareTo(maxPrice) <= 0)
                        .filter(p -> subCategory == null || subCategory.equalsIgnoreCase(p.getSubCategory()))
-                       .filter(Product::isFeatured)
+
+                //.filter(Product::isFeatured) is a bug. Prevents "featured = 0" products from showing.
+
                        .toList();
     }
 
