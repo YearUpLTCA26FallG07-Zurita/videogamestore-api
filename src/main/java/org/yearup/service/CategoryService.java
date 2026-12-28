@@ -1,6 +1,8 @@
 package org.yearup.service;
 
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.stereotype.Service;
+import org.springframework.web.bind.annotation.PostMapping;
 import org.yearup.models.Category;
 import org.yearup.repository.CategoryRepository;
 
@@ -30,7 +32,8 @@ public class CategoryService
     public Category create(Category category)
     {
         // create a new category
-        return null;
+        category.setCategoryId(0);
+        return categoryRepository.save(category);
     }
 
     public Category update(int categoryId, Category category)
