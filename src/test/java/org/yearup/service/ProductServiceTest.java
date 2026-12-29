@@ -24,6 +24,7 @@ class ProductServiceTest {
     @InjectMocks
     private ProductService productService;
 
+    // Tests for getById()
     @Test
     void getById_returnProduct_productExists() {
         // Arrange
@@ -45,6 +46,7 @@ class ProductServiceTest {
         assertEquals("Sonic Mania", foundProduct.getName());
     }
 
+    // Tests for search()
     @Test
     void search_returnAllProducts_noFiltersApplied() {
         // Arrange
@@ -131,6 +133,7 @@ class ProductServiceTest {
         // Assert
         assertEquals(expectedCount, results.size(), "Only 1 games has a price falling beneath $35.");
     }
+
     @Test
     void search_returnAllProducts_fromSubCategory_withinCategory() {
         Product zeldaBOTW = new Product(1,
@@ -160,5 +163,28 @@ class ProductServiceTest {
         // Assert
         assertEquals(expectedCount, results.size(), "There are 3 games with category_id \"2\", " +
                                                              "but only 2 of the games are RPG. ");
+    }
+
+    // Tests for update()
+    @Test
+    void update_savesNewStock_whenStockChanges()
+    {
+        // Arrange
+        Product beforeUpdate = new Product(63, "Sonic Mania", new BigDecimal("49.99"), 1,
+                "Classic side-scrolling Sonic adventure with new zones", "Adventure", 35, true, "sonic-mania.jpg");
+
+        Product afterUpdate = new Product(63, "Sonic Mania", new BigDecimal("49.99"), 1,
+                "Classic side-scrolling Sonic adventure with new zones", "Adventure", 25, true, "sonic-mania.jpg");
+
+        int expectedStock = 25;
+
+        when(productRepository.findById(63)).thenReturn(Optional.of(beforeUpdate));
+        when(productRepository.save(beforeUpdate)).thenReturn(beforeUpdate);
+
+        // Act
+        Product updatedProduct = productService.update(63, afterUpdate);
+
+        // Assert
+        assertEquals(expectedStock, updatedProduct.getStock(), "The new stock should be copied onto the existing product.");
     }
 }
