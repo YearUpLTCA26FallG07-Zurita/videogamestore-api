@@ -27,8 +27,7 @@ public class ProductService
                        .filter(p -> minPrice == null || p.getPrice().compareTo(minPrice) >= 0)
                        .filter(p -> maxPrice == null || p.getPrice().compareTo(maxPrice) <= 0)
                        .filter(p -> subCategory == null || subCategory.equalsIgnoreCase(p.getSubCategory()))
-
-                //.filter(Product::isFeatured) is a bug. Prevents "featured = 0" products from showing.
+                    //.filter(Product::isFeatured) is a bug. Prevents "featured = 0" products from showing.
 
                        .toList();
     }
@@ -58,6 +57,7 @@ public class ProductService
         existing.setDescription(product.getDescription());
         existing.setSubCategory(product.getSubCategory());
         existing.setFeatured(product.isFeatured());
+        existing.setStock(product.getStock());
         existing.setImageUrl(product.getImageUrl());
         return productRepository.save(existing);
     }
