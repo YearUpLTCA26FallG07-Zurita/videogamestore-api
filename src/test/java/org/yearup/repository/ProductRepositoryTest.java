@@ -19,7 +19,7 @@ class ProductRepositoryTest
     private ProductRepository productRepository;
 
     @Test
-    public void getById_shouldReturn_theCorrectProduct()
+    public void getById_returnProduct_IdIsCorrect()
     {
         // arrange
         int productId = 1;
